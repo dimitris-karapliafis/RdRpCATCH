@@ -15,6 +15,52 @@ that were positive for each sequence across all pHMM databases, and taxonomic in
 Our web server is live! https://rdrpcatch.bioinformatics.nl
 
 
+Our manuscript is published in *NAR Genomics & Bioinformatics*:
+> https://doi.org/10.1093/nargab/lqag076
+
+---
+
+## Database Presets
+
+> [!IMPORTANT]
+> By default, **RdRpCATCH** uses **all supported databases**. While this is the most sensitive preset, it may result in false positives. Always check additional metrics—such as **bitscore**, **profile coverage**, and **sequence coverage**—for supporting evidence.
+
+Based on our benchmarks in [*NAR Genomics & Bioinformatics*](https://doi.org/10.1093/nargab/lqag076), we recommend the following database presets:
+
+| Preset | Databases (`-dbs`) | Profile |
+| :--- | :--- | :--- |
+| **Balanced (Recommended)** | `Lucaprot_HMM,RVMT,Zayed_HMM` | Best balance of sensitivity, precision, and false positive rate |
+| **Fast & High-Precision** | `RDRP-scan,Olendraite_fam` | Fast execution with high precision (fewer false positives) |
+| **Combined 5-Database** | `Lucaprot_HMM,RVMT,Zayed_HMM,RDRP-scan,Olendraite_fam` | Higher sensitivity across all five databases with a minor increase in false positive rate |
+
+### 1. Balanced Preset (Sensitivity, Precision & False Positive Rate)
+Combines **Lucaprot_HMM**, **RVMT**, and **Zayed_HMM** as the most balanced preset across sensitivity, precision, and false positive rate:
+
+```bash
+rdrpcatch scan -i path/to/input.fasta -o path/to/output_dir -db-dir path/to/database -dbs Lucaprot_HMM,RVMT,Zayed_HMM
+```
+
+### 2. Fast & High-Precision Preset
+Uses **RdRp-Scan** (`RDRP-scan`) and **Olendraite_fam** for a fast run with high precision and fewer false positives:
+
+```bash
+rdrpcatch scan -i path/to/input.fasta -o path/to/output_dir -db-dir path/to/database -dbs RDRP-scan,Olendraite_fam
+```
+
+### 3. Combined 5-Database Preset
+Uses all five databases together with only a minor increase in false positive rate:
+
+```bash
+rdrpcatch scan -i path/to/input.fasta -o path/to/output_dir -db-dir path/to/database -dbs Lucaprot_HMM,RVMT,Zayed_HMM,RDRP-scan,Olendraite_fam
+```
+
+
+
+
+
+
+
+
 ### Version 0.0.8 -> 1.0.0 Changelog
 - Added `--default-hmmsearch-params` to use HMMER default `hmmsearch` thresholds (E=10.0, domE=10.0, incE=0.01, incdomE=0.01, automatic Z) overriding any user-specified thresholds and ignoring `--zvalue`.
 - Added `--alt-mmseqs-tax-db` to optionally use an alternative MMseqs2 taxonomy database, either by name (under `mmseqs_dbs`) or by full path to a pressed MMseqs2 database.
